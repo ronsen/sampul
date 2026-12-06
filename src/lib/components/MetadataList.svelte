@@ -1,4 +1,6 @@
 <script lang="ts">
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 	import type { OgField, OgMetadata } from '#lib/types.ts';
 
 	interface Props {
@@ -28,32 +30,46 @@
 	}
 </script>
 
-<section aria-labelledby="meta-heading" aria-busy={loading}>
-	<h2 id="meta-heading" class="mb-2 text-sm font-semibold">Open Graph details</h2>
-	{#if metadata}
-		<dl class="divide-y divide-line rounded-lg border border-line bg-panel text-sm {loading ? 'opacity-60' : ''}">
-			{#each rows as row (row.field)}
-				{@const missing = metadata.missing.includes(row.field)}
-				{@const value = valueOf(metadata, row.field)}
-				<div class="px-3.5 py-2.5">
-					<dt class="text-xs text-muted">{row.property}</dt>
-					<dd class="mt-0.5 line-clamp-3 break-words">
-						{#if !missing && value}
-							{value}
-						{:else if (row.field === 'title' || row.field === 'siteName') && value}
-							<span class="text-muted">Not set; using “{value}”</span>
-						{:else if row.field === 'image'}
-							<span class="text-muted">Not set; using a generated background</span>
-						{:else}
-							<span class="text-muted">Not set</span>
-						{/if}
-					</dd>
-				</div>
-			{/each}
-		</dl>
-	{:else}
-		<p class="rounded-lg border border-dashed border-line px-3.5 py-4 text-sm text-muted">
-			The title, site name, image, description and URL found on the page will be listed here.
-		</p>
-	{/if}
-</section>
+<Card.Root aria-busy={loading}>
+	<Card.Header>
+		<Card.Title>Open Graph details</Card.Title>
+		<Card.Description>The fields found on the page, and where the cover gets its content.</Card.Description>
+	</Card.Header>
+	<Card.Content>
+		{#if metadata}
+			<dl class="divide-y divide-border text-sm {loading ? 'opacity-60' : ''}">
+				{#each rows as row (row.field)}
+					{@const missing = metadata.missing.includes(row.field)}
+					{@const value = valueOf(metadata, row.field)}
+					<div class="px-0.5 py-3 first:pt-0 last:pb-0">
+						<dt class="text-xs text-muted-foreground">{row.property}</dt>
+						<dd class="mt-1 line-clamp-3 break-words">
+							{#if !missing && value}
+								{value}
+							{:else if (row.field === 'title' || row.field === 'siteName') && value}
+								<span class="text-muted-foreground">Not set; using “{value}”</span>
+							{:else if row.field === 'image'}
+								<span class="text-muted-foreground">Not set; using a generated background</span>
+							{:else}
+								<span class="text-muted-foreground">Not set</span>
+							{/if}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		{:else if loading}
+			<div class="space-y-4">
+				{#each rows as row (row.field)}
+					<div class="space-y-2">
+						<Skeleton class="h-3 w-20" />
+						<Skeleton class="h-4 w-full" />
+					</div>
+				{/each}
+			</div>
+		{:else}
+			<p class="rounded-lg border border-dashed px-4 py-6 text-sm text-muted-foreground">
+				The title, site name, image, description and URL found on the page will be listed here.
+			</p>
+		{/if}
+	</Card.Content>
+</Card.Root>

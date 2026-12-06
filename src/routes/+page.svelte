@@ -1,8 +1,15 @@
 <script lang="ts">
+	import CircleAlert from '@lucide/svelte/icons/circle-alert';
+	import Download from '@lucide/svelte/icons/download';
+	import * as Alert from '#lib/components/ui/alert/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
 	import AspectRatioSelector from '#lib/components/AspectRatioSelector.svelte';
 	import CoverPreview from '#lib/components/CoverPreview.svelte';
 	import MetadataList from '#lib/components/MetadataList.svelte';
-	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import ModeToggle from '#lib/components/ModeToggle.svelte';
 	import UrlForm from '#lib/components/UrlForm.svelte';
 	import { downloadCanvasAsPng, sanitizeFilename } from '#lib/cover/download.ts';
 	import { getRatio } from '#lib/cover/ratios.ts';
@@ -81,26 +88,34 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+<div class="mx-auto max-w-7xl px-4 pb-16 sm:px-8">
 	<header class="flex flex-wrap items-start justify-between gap-4 py-8 sm:py-10">
-		<div>
-			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Sampul</h1>
-			<p class="mt-1 max-w-xl text-base text-muted">
+		<div class="space-y-2">
+			<div class="flex items-center gap-3">
+				<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Sampul</h1>
+				<Badge variant="outline">Open Graph</Badge>
+			</div>
+			<p class="max-w-xl text-base text-muted-foreground">
 				Paste a page URL and download a cover built from its Open Graph image and title.
 			</p>
 		</div>
-		<ThemeToggle />
+		<ModeToggle />
 	</header>
 
+	<Separator class="mb-8" />
+
 	<main
-		class="grid gap-8 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-14"
+		class="grid gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10"
 	>
 		<div class="lg:col-start-1">
 			<UrlForm bind:value={urlInput} {loading} error={errorMessage} onsubmit={generate} />
 		</div>
 
-		<section aria-label="Cover preview" class="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-			<div class="rounded-2xl bg-ink/6 p-4 sm:p-8">
+		<section
+			aria-label="Cover preview"
+			class="lg:sticky lg:top-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start"
+		>
+			<Card.Root class="bg-muted/40 p-4 sm:p-8">
 				<CoverPreview
 					{ratio}
 					{title}
@@ -111,37 +126,38 @@
 					bind:canvas
 					bind:imageStatus
 				/>
-			</div>
+			</Card.Root>
 
 			<div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-				<p class="text-sm text-muted">
+				<p class="text-sm text-muted-foreground">
 					{#if metadata}
 						{ratio.width} × {ratio.height} px PNG
 					{:else}
 						Generate a cover to enable the download.
 					{/if}
 				</p>
-				<button
-					type="button"
-					onclick={download}
-					disabled={!canDownload}
-					class="rounded-lg bg-ink px-5 py-3 text-base font-semibold text-paper transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
-				>
+				<Button variant="secondary" onclick={download} disabled={!canDownload}>
+					<Download />
 					Download PNG
-				</button>
+				</Button>
 			</div>
 
-			<div aria-live="polite" class="mt-3 space-y-1 text-sm">
+			<div aria-live="polite" class="mt-3 space-y-2 text-sm">
 				{#if imageStatus === 'failed'}
-					<p class="text-muted">
+					<p class="text-muted-foreground">
 						The page’s image couldn’t be loaded, so the cover uses a generated background. You can still
 						download it.
 					</p>
 				{:else if metadata && !metadata.image}
-					<p class="text-muted">This page has no Open Graph image, so the cover uses a generated background.</p>
+					<p class="text-muted-foreground">
+						This page has no Open Graph image, so the cover uses a generated background.
+					</p>
 				{/if}
 				{#if downloadError}
-					<p role="alert" class="font-medium text-danger">{downloadError}</p>
+					<Alert.Root variant="destructive">
+						<CircleAlert />
+						<Alert.Description>{downloadError}</Alert.Description>
+					</Alert.Root>
 				{/if}
 			</div>
 		</section>

@@ -3,6 +3,7 @@
 	import type { AspectRatio } from '#lib/cover/ratios.ts';
 	import { renderCover } from '#lib/cover/render.ts';
 	import type { ImageStatus } from '#lib/types.ts';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 
 	interface Props {
 		ratio: AspectRatio;
@@ -82,9 +83,9 @@
 	</canvas>
 	{#if busy || imageStatus === 'loading'}
 		<div class="absolute inset-0 grid place-items-center rounded-xl bg-black/35 backdrop-blur-[2px]" role="status">
-			<span class="rounded-full bg-panel px-4 py-2 text-sm font-semibold text-ink shadow">
+			<Badge variant="secondary" class="h-8 px-4 text-sm shadow-md">
 				{busy ? 'Fetching page…' : 'Loading image…'}
-			</span>
+			</Badge>
 		</div>
 	{/if}
 </div>
