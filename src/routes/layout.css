@@ -6,13 +6,50 @@
 		sans-serif;
 	--color-paper: #e8ecf1;
 	--color-panel: #f6f8fb;
+	--color-surface: #ffffff;
 	--color-ink: #18202d;
 	--color-muted: #566274;
 	--color-line: #c9d1dc;
 	--color-accent: #2c43f5;
+	--color-danger: #b91c1c;
 }
 
 @layer base {
+	:root {
+		color-scheme: light;
+	}
+
+	/* Follow the operating system until the visitor picks a theme. */
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) {
+			color-scheme: dark;
+			--color-paper: #0f131a;
+			--color-panel: #171e27;
+			--color-surface: #1f2935;
+			--color-ink: #e7edf4;
+			--color-muted: #9aa7b8;
+			--color-line: #2d3947;
+			--color-accent: #4c5eff;
+			--color-danger: #fca5a5;
+		}
+	}
+
+	:root[data-theme='light'] {
+		color-scheme: light;
+	}
+
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--color-paper: #0f131a;
+		--color-panel: #171e27;
+		--color-surface: #1f2935;
+		--color-ink: #e7edf4;
+		--color-muted: #9aa7b8;
+		--color-line: #2d3947;
+		--color-accent: #4c5eff;
+		--color-danger: #fca5a5;
+	}
+
 	body {
 		background-color: var(--color-paper);
 		color: var(--color-ink);

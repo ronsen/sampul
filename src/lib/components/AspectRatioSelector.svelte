@@ -21,7 +21,7 @@
 		{#each ASPECT_RATIOS as option (option.id)}
 			{@const size = icon(option.width, option.height)}
 			<label
-				class="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg px-1 py-2.5 text-xs font-semibold text-muted transition-colors hover:text-ink has-checked:bg-white has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-accent"
+				class="flex cursor-pointer flex-col items-center gap-1.5 rounded-lg px-1 py-2.5 text-xs font-semibold text-muted transition-colors hover:text-ink has-checked:bg-surface has-checked:text-ink has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-accent"
 			>
 				<input type="radio" name="aspect-ratio" value={option.id} bind:group={value} class="sr-only" />
 				<span

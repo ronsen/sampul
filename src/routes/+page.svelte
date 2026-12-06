@@ -2,6 +2,7 @@
 	import AspectRatioSelector from '#lib/components/AspectRatioSelector.svelte';
 	import CoverPreview from '#lib/components/CoverPreview.svelte';
 	import MetadataList from '#lib/components/MetadataList.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import UrlForm from '#lib/components/UrlForm.svelte';
 	import { downloadCanvasAsPng, sanitizeFilename } from '#lib/cover/download.ts';
 	import { getRatio } from '#lib/cover/ratios.ts';
@@ -81,11 +82,14 @@
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
-	<header class="py-8 sm:py-10">
-		<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Sampul</h1>
-		<p class="mt-1 max-w-xl text-base text-muted">
-			Paste a page URL and download a cover built from its Open Graph image and title.
-		</p>
+	<header class="flex flex-wrap items-start justify-between gap-4 py-8 sm:py-10">
+		<div>
+			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Sampul</h1>
+			<p class="mt-1 max-w-xl text-base text-muted">
+				Paste a page URL and download a cover built from its Open Graph image and title.
+			</p>
+		</div>
+		<ThemeToggle />
 	</header>
 
 	<main
@@ -121,7 +125,7 @@
 					type="button"
 					onclick={download}
 					disabled={!canDownload}
-					class="rounded-lg bg-ink px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
+					class="rounded-lg bg-ink px-5 py-3 text-base font-semibold text-paper transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					Download PNG
 				</button>
@@ -137,7 +141,7 @@
 					<p class="text-muted">This page has no Open Graph image, so the cover uses a generated background.</p>
 				{/if}
 				{#if downloadError}
-					<p role="alert" class="font-medium text-red-700">{downloadError}</p>
+					<p role="alert" class="font-medium text-danger">{downloadError}</p>
 				{/if}
 			</div>
 		</section>

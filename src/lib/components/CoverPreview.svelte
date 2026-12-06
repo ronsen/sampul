@@ -74,15 +74,15 @@
 		width={ratio.width}
 		height={ratio.height}
 		aria-label="Cover preview: {title}"
-		class="block h-auto w-auto max-w-full rounded-xl shadow-2xl shadow-ink/25"
+		class="block h-auto w-auto max-w-full rounded-xl shadow-2xl shadow-black/25"
 		style:aspect-ratio="{ratio.width} / {ratio.height}"
 		style:max-height="min(74vh, 52rem)"
 	>
 		Cover preview: {title}
 	</canvas>
 	{#if busy || imageStatus === 'loading'}
-		<div class="absolute inset-0 grid place-items-center rounded-xl bg-ink/35 backdrop-blur-[2px]" role="status">
-			<span class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow">
+		<div class="absolute inset-0 grid place-items-center rounded-xl bg-black/35 backdrop-blur-[2px]" role="status">
+			<span class="rounded-full bg-panel px-4 py-2 text-sm font-semibold text-ink shadow">
 				{busy ? 'Fetching page…' : 'Loading image…'}
 			</span>
 		</div>

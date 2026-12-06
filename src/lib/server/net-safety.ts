@@ -28,7 +28,7 @@ export class SafeFetchError extends Error {
 const BLOCKED_MESSAGE = 'That address points to a private or internal network, which isn’t allowed.';
 const ALLOWED_PORTS = new Set([80, 443, 8080, 8443]);
 const MAX_REDIRECTS = 5;
-const USER_AGENT = 'Mozilla/5.0 (compatible; SampulBot/1.0)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; SampulBot/1.0; +https://sampul.vercel.app)';
 
 const BLOCKED_SUFFIXES = [
 	'.localhost',

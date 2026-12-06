@@ -30,12 +30,12 @@
 		bind:value
 		aria-invalid={error ? 'true' : undefined}
 		aria-describedby={error ? 'url-error' : undefined}
-		class="w-full rounded-lg border bg-white px-3.5 py-3 text-base shadow-xs placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent {error
-			? 'border-red-600'
+		class="w-full rounded-lg border bg-surface px-3.5 py-3 text-base shadow-xs placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent {error
+			? 'border-danger'
 			: 'border-line'}"
 	/>
 	{#if error}
-		<p id="url-error" role="alert" class="text-sm font-medium text-red-700">{error}</p>
+		<p id="url-error" role="alert" class="text-sm font-medium text-danger">{error}</p>
 	{/if}
 	<button
 		type="submit"
