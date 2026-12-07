@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import Download from '@lucide/svelte/icons/download';
+	import PencilLine from '@lucide/svelte/icons/pencil-line';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -99,7 +100,13 @@
 				Paste a page URL and download a cover built from its Open Graph image and title.
 			</p>
 		</div>
-		<ModeToggle />
+		<div class="flex items-center gap-2">
+			<Button href="/custom" variant="outline" size="sm">
+				<PencilLine />
+				Custom cover
+			</Button>
+			<ModeToggle />
+		</div>
 	</header>
 
 	<Separator class="mb-8" />
